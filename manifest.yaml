@@ -1,0 +1,44 @@
+skill:
+  name: mansion-regulation-reviewer
+  version: 1.0.0
+  description: マンション管理規約のレビュー・改訂支援ツール（国土交通省標準管理規約準拠）
+  author: Treasure Data Documentation Team
+
+metadata:
+  language: ja
+  domain: Real Estate Management / マンション管理
+  reference_url: https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html
+  context: 区分所有法に基づくマンション標準管理規約のレビューと改訂提案
+
+capabilities:
+  - 既存規約のレビューと分析
+  - 標準管理規約との差分検出
+  - マンション特性に応じたカスタマイズ提案
+  - 改訂版規約の作成
+  - 対話型の要件確認とフィードバック
+
+supported_formats:
+  input:
+    - PDF
+    - text/plain
+    - markdown
+  output:
+    - markdown (差分表示付き)
+    - text/plain (改訂版規約文書)
+
+mansion_types:
+  - name: 単棟型
+    description: 一つの建物で構成されるマンション
+  - name: 団地型
+    description: 複数の建物で構成されるマンション団地
+  - name: 複合用途型
+    description: 住宅と店舗等が混在するマンション
+
+customization_options:
+  - ペット飼育の可否
+  - 民泊・賃貸の制限
+  - 駐車場・駐輪場の利用規定
+  - 専有部分の使用制限
+  - 管理組合の運営方式
+  - 修繕積立金・管理費の規定
+  - 理事会・総会の運営規則
