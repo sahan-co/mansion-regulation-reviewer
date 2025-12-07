@@ -1,11 +1,11 @@
 # マンション管理規約レビュー・改訂支援 Claude Code スキル
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Claude Code](https://img.shields.io/badge/Claude-Code-purple)](https://claude.ai/code)
 
-国土交通省の「マンション標準管理規約」に基づき、既存のマンション管理規約をレビューし、改訂案を提案する[Claude Code](https://claude.ai/code)スキルです。
 
-![Mansion Regulation Reviewer Demo](docs/demo.png)
+国土交通省の「マンション標準管理規約」に基づき、既存のマンション管理規約をレビューし、改訂案を提案するスキルです。
+
+
 
 ## ✨ 主な機能
 
@@ -19,28 +19,9 @@
 
 ### 前提条件
 
-- [Claude Code](https://claude.ai/code)がインストールされていること
 
-### インストール
 
-1. このリポジトリをクローン：
-```bash
-git clone https://github.com/sahan-co/mansion-regulation-reviewer.git
-cd mansion-regulation-reviewer
-```
 
-2. Claude Codeのスキルディレクトリにコピー：
-```bash
-mkdir -p ~/.claude/skills/
-cp -r . ~/.claude/skills/mansion-regulation-reviewer
-```
-
-### 使用方法
-
-1. Claude Codeを起動し、スキルを呼び出し：
-```
-/skill mansion-regulation-reviewer
-```
 
 2. レビュー対象のマンション管理規約文書をアップロード（PDF/テキスト/Markdown対応）
 
@@ -185,7 +166,6 @@ mansion-regulation-reviewer/
 
 ## 📚 関連リンク
 
-- [Claude Code 公式サイト](https://claude.ai/code)
 - [国土交通省 - マンション標準管理規約](https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html)
 - [建物の区分所有等に関する法律（区分所有法）](https://elaws.e-gov.go.jp/document?lawid=337AC0000000069)
 
@@ -193,4 +173,3 @@ mansion-regulation-reviewer/
 
 **バージョン**: 1.0.0
 **最終更新**: 2025年12月
-**対応Claude Code**: 最新版
