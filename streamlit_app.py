@@ -218,6 +218,7 @@ def main():
                 try:
                     prompt = create_review_prompt(regulation_text, mansion_info)
                     
+                    # Claude 3.5 Haiku を使用（高速・低コスト）
                     message = client.messages.create(
                         model="claude-3-5-haiku-20241022",
                         max_tokens=4000,
