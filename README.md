@@ -1,9 +1,15 @@
-# マンション管理規約レビュー・改訂支援 Claude Code スキル
+# 🏢 マンション管理規約レビューサービス
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mansion-regulation-reviewer.streamlit.app)
 
+国土交通省の「マンション標準管理規約」に基づき、既存のマンション管理規約をAIがレビューし、改訂案を提案するWebサービスです。
 
-国土交通省の「マンション標準管理規約」に基づき、既存のマンション管理規約をレビューし、改訂案を提案するスキルです。
+## 🌐 Webアプリケーション
+
+**[📱 今すぐ使用する →](https://mansion-regulation-reviewer.streamlit.app)**
+
+ブラウザから直接アクセスして、管理規約のレビューを行えます。Claude APIキーをお持ちの方は、すぐにご利用いただけます。
 
 
 
@@ -17,22 +23,25 @@
 
 ## 🚀 クイックスタート
 
-### 前提条件
+### Webアプリ版（推奨）
 
+1. **[Webアプリにアクセス](https://mansion-regulation-reviewer.streamlit.app)**
+2. **Claude APIキーを設定**（初回のみ）
+3. **マンション基本情報を入力**（種類、戸数、築年数など）
+4. **管理規約ファイルをアップロード**（PDF/テキスト対応）
+5. **AIレビューを実行**（1-2分で完了）
+6. **結果を確認・ダウンロード**
 
+### Claude Code スキル版
 
-
-
-2. レビュー対象のマンション管理規約文書をアップロード（PDF/テキスト/Markdown対応）
-
-3. 対話式ヒアリングに回答：
+1. **Claude.aiでスキルを有効化**
+2. **レビュー対象のマンション管理規約文書をアップロード**（PDF/テキスト/Markdown対応）
+3. **対話式ヒアリングに回答**：
    - マンションの種類（単棟型/団地型/複合用途型）
    - 戸数規模、築年数
    - ペット飼育、民泊、賃貸などの運用方針
-
-4. レビュー結果と改訂提案を確認・調整
-
-5. 最終的な改訂規約文書を取得
+4. **レビュー結果と改訂提案を確認・調整**
+5. **最終的な改訂規約文書を取得**
 
 ## 📋 対応形式
 
@@ -129,17 +138,60 @@
 - インターネット接続を確認してください
 - 国土交通省のウェブサイトがメンテナンス中の可能性があります
 
+## 🚀 Streamlit アプリのデプロイ方法
+
+### Streamlit Community Cloud でのデプロイ
+
+1. **GitHubリポジトリをフォーク**
+   ```bash
+   git clone https://github.com/sahan-co/mansion-regulation-reviewer.git
+   cd mansion-regulation-reviewer
+   ```
+
+2. **Streamlit Community Cloud でアプリ作成**
+   - [share.streamlit.io](https://share.streamlit.io) にアクセス
+   - GitHubアカウントでログイン
+   - "New app" をクリック
+   - リポジトリを選択: `your-username/mansion-regulation-reviewer`
+   - Main file path: `streamlit_app.py`
+   - "Deploy!" をクリック
+
+3. **Claude API キーの設定**
+   - デプロイ後、アプリの設定画面で "Secrets" タブを開く
+   - 以下を追加:
+     ```toml
+     ANTHROPIC_API_KEY = "your-actual-claude-api-key"
+     ```
+   - "Save" をクリック
+
+### ローカル開発
+
+```bash
+# 依存関係インストール
+pip install -r requirements.txt
+
+# Secrets設定
+# .streamlit/secrets.toml を編集してAPIキーを設定
+
+# アプリ起動
+streamlit run streamlit_app.py
+```
+
 ## 📦 ファイル構成
 
 ```
 mansion-regulation-reviewer/
-├── README.md              # このファイル
-├── LICENSE               # MITライセンス
-├── manifest.yaml        # スキル設定ファイル
-├── prompts/
-│   └── main.md         # メインプロンプト（実行ロジック）
-└── docs/
-    └── demo.png        # デモ画像
+├── README.md                    # このファイル
+├── LICENSE                     # MITライセンス
+├── streamlit_app.py           # Streamlit Webアプリ
+├── requirements.txt           # Python依存関係
+├── sample_regulation.txt      # テスト用サンプル規約
+├── .streamlit/
+│   └── secrets.toml          # API設定（ローカル用）
+├── .gitignore                # Git除外設定
+├── manifest.yaml             # Claude Code スキル設定
+└── prompts/
+    └── main.md              # Claude Code スキル実行ロジック
 ```
 
 ## 🤝 コントリビューション
