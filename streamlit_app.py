@@ -46,6 +46,7 @@ def init_anthropic_client():
         return anthropic.Anthropic(api_key=api_key)
     except KeyError:
         st.error("⚠️ Claude APIキーが設定されていません。Streamlit Secretsで ANTHROPIC_API_KEY を設定してください。")
+        st.info("📖 設定方法: アプリ管理画面 → Secrets → ANTHROPIC_API_KEY = \"your-key\"")
         st.stop()
     except Exception as e:
         st.error(f"⚠️ Claude APIクライアントの初期化に失敗しました: {str(e)}")
@@ -117,8 +118,9 @@ def main():
     st.markdown("""
     <div class="info-box">
     <strong>📖 このサービスについて</strong><br>
-    国土交通省の「マンション標準管理規約」に基づき、既存のマンション管理規約をAIがレビューし、
-    改訂案を提案します。法的整合性の確認やマンション特性に応じたカスタマイズ提案を行います。
+    国土交通省の「マンション標準管理規約」に基づき、既存のマンション管理規約をClaude 3.5 Haikuがレビューし、
+    改訂案を提案します。法的整合性の確認やマンション特性に応じたカスタマイズ提案を行います。<br>
+    <small>💡 Haikuモデルを使用することで、高速かつ低コストでレビューを提供します。</small>
     </div>
     """, unsafe_allow_html=True)
     
@@ -212,12 +214,12 @@ def main():
                 'rental': rental
             }
             
-            with st.spinner("🔍 AIが管理規約をレビュー中...（1-2分程度かかります）"):
+            with st.spinner("🔍 Claude 3.5 Haikuが管理規約をレビュー中...（30秒〜1分程度）"):
                 try:
                     prompt = create_review_prompt(regulation_text, mansion_info)
                     
                     message = client.messages.create(
-                        model="claude-3-5-sonnet-20241022",
+                        model="claude-3-5-haiku-20241022",
                         max_tokens=4000,
                         temperature=0.1,
                         messages=[
